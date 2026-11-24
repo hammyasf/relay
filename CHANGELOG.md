@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `agent-relay-node`: commands run by a registered Pi or Oh My Pi session's tools (`agent-relay-node whoami`, `agents`, `send` on the session socket) are now that session. The nearest process holding an Agent Relay extension registry names the caller when it is the proven live holder of exactly one binding, in its own harness's runtime; a harness holding none it can prove, or several, is unattributed and never lends its tools an enclosing Claude Code, Codex or other session's identity, and an inherited `CODEX_THREAD_ID` or `GROK_SESSION_ID` no longer names that outer session either. A Pi or Oh My Pi whose extension is turned off or disabled names nobody.
 - `agent-relay-node`: a workspace leader's approve/deny reply (`spawn_leader_approvals`) now answers only in a 1:1 conversation that has exactly the session and the leader as participants, and approval notices are never sent into a 1:1 conversation that gained another participant. Relaycast lets a participant add a third agent to a 1:1 conversation without changing its type, so the conversation type alone no longer counts.
 
 ### Security

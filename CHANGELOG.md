@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `agent-relay-node`: a registered Pi or Oh My Pi session keeps receiving messages after `/reload` or a restart. When the process holding the registered binding is proven gone (it exited, or it no longer holds that binding's registry open) and exactly one live process of this user holds a new binding for the same session and harness, delivery follows it; messages still queued for the old binding move to the new one in order and are handed to the session once, and receipts and answers recorded before stay settled. While the old process still holds its binding, messages wait (reported as stuck in the activity log) instead of being refused; a session two processes hold still gets nothing.
 - `agent-relay-node`: a workspace leader's approve/deny reply (`spawn_leader_approvals`) now answers only in a 1:1 conversation that has exactly the session and the leader as participants, and approval notices are never sent into a 1:1 conversation that gained another participant. Relaycast lets a participant add a third agent to a 1:1 conversation without changing its type, so the conversation type alone no longer counts.
 
 ### Security
